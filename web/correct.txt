@@ -1,0 +1,60 @@
+﻿C:\Users\Vansh Vikram\Desktop\Rakta\web\app\app\overview\page.tsx
+  - [ERROR] Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This dependency may be mutated later, which could cause the value to change unexpectedly.
+
+C:\Users\Vansh Vikram\Desktop\Rakta\web\app\app\overview\page.tsx:49:42
+  47 |       kpiCard("Watch Alerts", watchAlerts, <Droplets className="h-4 w-4 text-amber-600" />, "Monitor in next 72h"),
+  48 |     ],
+> 49 |     [forecasts.length, hospitals.length, riskyAlerts, watchAlerts]
+     |                                          ^^^^^^^^^^^ This dependency may be modified later
+  50 |   );
+  51 |
+  52 |   return ( (react-hooks/preserve-manual-memoization) @ line 49
+  - [ERROR] Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This dependency may be mutated later, which could cause the value to change unexpectedly.
+
+C:\Users\Vansh Vikram\Desktop\Rakta\web\app\app\overview\page.tsx:49:55
+  47 |       kpiCard("Watch Alerts", watchAlerts, <Droplets className="h-4 w-4 text-amber-600" />, "Monitor in next 72h"),
+  48 |     ],
+> 49 |     [forecasts.length, hospitals.length, riskyAlerts, watchAlerts]
+     |                                                       ^^^^^^^^^^^ This dependency may be modified later
+  50 |   );
+  51 |
+  52 |   return ( (react-hooks/preserve-manual-memoization) @ line 49
+C:\Users\Vansh Vikram\Desktop\Rakta\web\app\app\transfers\page.tsx
+  - [ERROR] Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any) @ line 47
+  - [ERROR] Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This dependency may be mutated later, which could cause the value to change unexpectedly.
+
+C:\Users\Vansh Vikram\Desktop\Rakta\web\app\app\transfers\page.tsx:57:6
+  55 |   const canCreate = useMemo(
+  56 |     () => Number(fromHospitalId || defaultHospital?.id) > 0 && Number(toHospitalId) > 0 && units > 0,
+> 57 |     [defaultHospital?.id, fromHospitalId, toHospitalId, units]
+     |      ^^^^^^^^^^^^^^^ This dependency may be modified later
+  58 |   );
+  59 |
+  60 |   return ( (react-hooks/preserve-manual-memoization) @ line 57
+C:\Users\Vansh Vikram\Desktop\Rakta\web\components\landing\Header.tsx
+  - [WARN] 'Button' is defined but never used. (@typescript-eslint/no-unused-vars) @ line 7
+C:\Users\Vansh Vikram\Desktop\Rakta\web\components\ui\background-paper-shaders.tsx
+  - [ERROR] Error: This value cannot be modified
+
+Modifying a value previously passed as an argument to a hook is not allowed. Consider moving the modification before calling the hook.
+
+C:\Users\Vansh Vikram\Desktop\Rakta\web\components\ui\background-paper-shaders.tsx:60:7
+  58 |   useFrame((state) => {
+  59 |     if (mesh.current) {
+> 60 |       uniforms.time.value = state.clock.elapsedTime;
+     |       ^^^^^^^^^^^^^ `uniforms` cannot be modified
+  61 |       uniforms.intensity.value = 1.0 + Math.sin(state.clock.elapsedTime * 2) * 0.3;
+  62 |     }
+  63 |   }); (react-hooks/immutability) @ line 60
+C:\Users\Vansh Vikram\Desktop\Rakta\web\components\ui\display-cards.tsx
+  - [WARN] 'iconClassName' is assigned a value but never used. (@typescript-eslint/no-unused-vars) @ line 23
+C:\Users\Vansh Vikram\Desktop\Rakta\web\next.config.ts
+  - [ERROR] A `require()` style import is forbidden. (@typescript-eslint/no-require-imports) @ line 15
+C:\Users\Vansh Vikram\Desktop\Rakta\web\tailwind.config.ts
+  - [ERROR] A `require()` style import is forbidden. (@typescript-eslint/no-require-imports) @ line 12

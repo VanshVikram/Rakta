@@ -1,0 +1,55 @@
+You are working in my existing Next.js (App Router) + Tailwind + TypeScript + shadcn/ui codebase for the Rakta landing page.
+
+GOAL
+Make the landing page background look like a premium “cloudy red + white” mist (very subtle), similar to a soft tinted paper / smoke gradient — NOT dark, NOT horror, NOT heavy contrast.
+
+CONSTRAINTS
+- Keep all current layout and components exactly the same (header capsule, hero left copy, right visual, sections).
+- Only change background layers/styles and add one background component if needed.
+- Must remain readable (AA-ish contrast), with the cloudiness behind content only.
+- Must support prefers-reduced-motion.
+- Must not tank performance (mobile should be lighter or fallback).
+
+WHAT TO IMPLEMENT (EXACT)
+1) Add a reusable background component:
+   - File: /components/ui/spooky-smoke-animation.tsx
+   - Export: SmokeBackground
+   - Use the exact WebGL2 shader component I provided earlier (the “spooky-smoke-animation.tsx” from 21st.dev).
+   - Add a safety fallback: if WebGL2 is not supported, render a static gradient div instead of the canvas.
+
+2) Apply this cloudy background ONLY to the landing page root (or at least the Hero section):
+   - Put SmokeBackground as the bottom-most layer:
+     className: "absolute inset-0 -z-20"
+   - Set smoke color to Rakta red:
+     smokeColor="#B1121A"
+   - Reduce intensity by placing a white overlay ABOVE the canvas:
+     Add a div overlay:
+       "absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_10%,rgba(177,18,26,0.18),transparent_45%),radial-gradient(circle_at_80%_30%,rgba(177,18,26,0.12),transparent_50%),linear-gradient(to_bottom,rgba(255,255,255,0.95),rgba(255,255,255,0.88),rgba(247,248,250,0.98))]"
+   - This overlay should create the “white with red clouds” look even if the shader is subtle.
+
+3) Make sure the hero section container has:
+   - position: relative
+   - overflow hidden (so canvas doesn’t spill)
+   - minimum height stays same
+   - z-index stacking correct so text/buttons stay clickable.
+
+4) prefers-reduced-motion support:
+   - If user prefers reduced motion, do NOT render SmokeBackground.
+   - Instead render only the static gradient overlay background.
+
+5) Mobile optimization:
+   - On screens <= 768px, default to static gradient overlay only (no WebGL), unless a boolean prop enableOnMobile is true (default false).
+   - Keep SSR-safe (no window usage outside useEffect).
+
+OUTPUT REQUIREMENTS
+- Do NOT rewrite the whole app.
+- Show me ONLY:
+  A) the new file /components/ui/spooky-smoke-animation.tsx (final code)
+  B) the exact change needed in my landing page component (e.g., app/page.tsx or components/landing/hero.tsx), with file path + minimal diff
+  C) any small Tailwind class additions, if required
+
+IMPORTANT: Ask me ONE question first:
+- “What is the exact file path of your landing page component where the Hero is defined (e.g. app/page.tsx, components/landing/Hero.tsx)?”
+Then proceed with best guess if I don’t answer, by searching for the Hero heading text “Make blood availability”.
+
+After implementing, explain how to tweak the red cloud intensity by changing only 2 opacity numbers in the overlay.
