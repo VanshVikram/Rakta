@@ -180,11 +180,6 @@ python -m pytest
 
 See [DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md) for complete deployment instructions.
 
-### Production URLs
-- Frontend: https://rakta.app
-- Backend API: https://api.rakta.app
-- Dashboard: https://rakta.app/app
-- API Docs: https://api.rakta.app/docs
 
 ## 🤝 Contributing
 
@@ -194,24 +189,12 @@ See [DEPLOYMENT_CHECKLIST.md](./DEPLOYMENT_CHECKLIST.md) for complete deployment
 4. Push to branch (`git push origin feature/amazing-feature`)
 5. Open Pull Request
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🙏 Acknowledgments
 
-- CDSIMER for medical guidance and requirements
 - Google Maps Platform for distance calculations
 - Sentry for error monitoring
 - Open source community for the amazing tools
 
-## 📞 Support
-
-For support and questions:
-- Create an issue on GitHub
-- Email: support@rakta.app
-- Documentation: [docs.rakta.app](https://docs.rakta.app)
-
----
 
 **Built with ❤️ for saving lives across India**
